@@ -561,6 +561,9 @@ export default function ReportPage({ kind }: { kind: ItemKind }) {
 
             {!lost && (
               <Section id="sec-handover" step={6} title={t("report.sectionHandover")}>
+                <p className="text-sm" data-testid="handover-rule">
+                  {t("report.handoverRule")}
+                </p>
                 <FieldSet className="gap-3">
                   <FieldLegend variant="label" className="mb-0">
                     {t("report.holding")}
@@ -603,7 +606,6 @@ export default function ReportPage({ kind }: { kind: ItemKind }) {
                         hint: t("report.holdingShelfHint", { days: shelf.ttl_days ?? labels.meta.item_ttl_days }),
                         suggested: advice === "shelf",
                       })),
-                      { value: "with_finder", title: t("report.holdingWithMe"), hint: t("report.holdingWithMeHint"), suggested: false },
                       { value: "other", title: t("report.holdingOther"), hint: t("report.holdingOtherHint"), suggested: false },
                     ].map(({ value, title, hint, suggested }) => (
                       <FieldLabel key={value} htmlFor={`holding-${value}`}>
