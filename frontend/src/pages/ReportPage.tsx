@@ -561,11 +561,11 @@ export default function ReportPage({ kind }: { kind: ItemKind }) {
 
             {!lost && (
               <Section id="sec-handover" step={6} title={t("report.sectionHandover")}>
-                <p className="text-sm font-medium" data-testid="handover-rule">
+                <p className="rounded-xl bg-cream px-4 py-3 text-sm font-semibold leading-relaxed text-foreground" data-testid="handover-rule">
                   {t("report.handoverRule")}
                 </p>
                 <FieldSet className="gap-3.5">
-                  <FieldLegend variant="label" className="mb-0">
+                  <FieldLegend variant="label" className="mb-1.5">
                     {t("report.holding")}
                   </FieldLegend>
                   {advice && (
@@ -577,7 +577,7 @@ export default function ReportPage({ kind }: { kind: ItemKind }) {
                   <RadioGroup
                     value={holding}
                     onValueChange={(value) => setPickedHolding(value)}
-                    className="mt-1 gap-2"
+                    className="mt-1 gap-2.5"
                     aria-describedby={advice ? "report-holding-advice" : undefined}
                   >
                     <div className="rounded-xl border p-3">
